@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Blog Manager Pro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+   </head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-brand">
+      <i class="fas fa-blog"></i>
+      <h1>Blog Manager Pro</h1>
+    </div>
+    <div class="nav-actions">
+      <div id="userInfo" class="user-info" style="display: none;">
+        <div class="user-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <span id="usernameDisplay"></span>
+        <button class="nav-btn" onclick="logout()" style="background-color: rgba(255,255,255,0.2);">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+      <div id="authButtons">
+        <button class="nav-btn home-btn" onclick="showAuth()">
+          <i class="fas fa-user"></i>
+          <span>Login</span>
+        </button>
+      </div>
+      <div class="rightsidecontent">
+      <button class="nav-btn home-btn" onclick="showHome()" id="homeBtn" style="display: none;">
+        <i class="fas fa-home"></i>
+        <span>View Posts</span>
+      </button>
+      <button class="nav-btn new-post-btn" onclick="showPostForm()" id="newPostBtn" style="display: none;">
+        <i class="fas fa-plus"></i>
+        <span>New Post</span>
+      </button>
+      <button class="nav-btn ai-btn" onclick="toggleChatbot()" id="aiBtn" style="display: none;">
+        <i class="fas fa-robot"></i>
+        <span>AI Assistant</span>
+      </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <div id="content">
+    <!-- Content will be dynamically loaded here -->
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal">
+    <div class="modal-content">
+      <h2><i class="fas fa-exclamation-triangle"></i> Confirm Delete</h2>
+      <p>Are you sure you want to delete this post? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="modal-btn cancel-btn" onclick="cancelDelete()">Cancel</button>
+        <button class="modal-btn delete-btn" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Chatbot -->
+  <div id="aiChatbot">
+    <div class="chatbot-container" id="chatbotContainer">
+      <div class="chatbot-header">
+        <div class="chatbot-title">
+          <i class="fas fa-robot"></i> AI Blog Assistant
+        </div>
+        <div class="chatbot-controls">
+          <button class="tts-toggle active" id="ttsToggle" title="Toggle Text-to-Speech">
+            <i class="fas fa-volume-up"></i>
+          </button>
+          <button class="chatbot-close" onclick="toggleChatbot()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+      <div class="chatbot-messages" id="chatbotMessages">
+        <!-- Messages will be loaded here dynamically -->
+      </div>
+      <div class="chatbot-input">
+        <input type="text" id="chatInput" placeholder="Type your message or say 'delete' to remove posts...">
+        <button class="voice-btn" id="voiceBtn" title="Start voice recording">
+          <i class="fas fa-microphone"></i>
+          <div class="tooltip">Click to speak</div>
+        </button>
+      </div>
+    </div>
+    <button class="chatbot-toggle" onclick='toggleChatbot()' style="display: none;">
+      <i class="fas fa-robot"></i>
+    </button>
+  </div>
+
+  <!-- Notifications -->
+  <div id="notifications"></div>
+  <script src="script.js"></script>
+</body>
+</html>
